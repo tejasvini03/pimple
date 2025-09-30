@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pimple /पिंपळी वृक्ष - Complete Guide</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent-color: #cfe975;
+      --background-color: #cfe975;
+      --text-color: #4a4a4a;
+      --heading-color: #155e19;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Slider container */
+    .slider {
+      width: 90%;
+      max-width: 700px;
+      height: 400px;
+      position: relative;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    /* Slides */
+    .slides {
+      width: 400%;
+      height: 100%;
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    /* Individual slide */
+    .slide {
+      width: 25%;
+      flex-shrink: 0;
+    }
+    
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Hide radio buttons */
+    input[type="radio"] {
+      display: none;
+    }
+
+    /* Navigation manual buttons */
+    .navigation-manual {
+      position: absolute;
+      width: 100%;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+    
+    .manual-btn {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .manual-btn:hover {
+      background: #fff;
+    }
+
+    /* Active button */
+    #radio1:checked ~ .navigation-manual .manual-btn:nth-child(1),
+    #radio2:checked ~ .navigation-manual .manual-btn:nth-child(2),
+    #radio3:checked ~ .navigation-manual .manual-btn:nth-child(3),
+    #radio4:checked ~ .navigation-manual .manual-btn:nth-child(4) {
+      background: #fff;
+    }
+
+    /* Slide control via radio buttons */
+    #radio1:checked ~ .slides {
+      transform: translateX(0);
+    }
+
+    #radio2:checked ~ .slides {
+      transform: translateX(-25%);
+    }
+    
+    #radio3:checked ~ .slides {
+      transform: translateX(-50%);
+    }
+    
+    #radio4:checked ~ .slides {
+      transform: translateX(-75%);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--heading-color);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    header {
+      background: linear-gradient(90deg,#47e751 0%, #cfe975 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(240, 165, 0, 0.15);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      transition: transform 0.5s ease, opacity 0.6s ease;
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+
+    section.slide-in-left {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h2 {
+      border-bottom: 3px solid var(--accent-color);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      display: grid;
+      justify-content: center; /* Center horizontally */
+      align-items: center;     /* Center vertically */
+      /* height: 100vh;  Full screen height, optional */
+      /* background-color: #f9f9f9; */
+    }
+
+    .mango-info dl {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .mango-info dt {
+      width: 100%;
+      text-align: left;
+      padding-right: 0;
+      margin-top: 1rem;
+    }
+
+    .mango-info dd {
+      flex: none;
+      width: 100%;
+      margin-left: 0;
+    }
+    
+    .gallery img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px #1abb24;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px #1abb24;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      main {
+        margin: 1rem;
+        padding: 0 0.5rem;
+      }
+      
+      .slider {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Pimpli Plant Guide | पिंपळी वृक्ष मार्गदर्शक</h1>    
+    
+    <!-- Image Slider -->
+    <div class="slider">
+      <input type="radio" name="radio-btn" id="radio1" checked>
+      <input type="radio" name="radio-btn" id="radio2">
+      <input type="radio" name="radio-btn" id="radio3">
+      <input type="radio" name="radio-btn" id="radio4">
+
+      <div class="slides">
+        <div class="slide">
+          <img src="https://th.bing.com/th/id/R.3d96823a09c85f6e26326e2e7cdfe08d?rik=q%2fK1kQWvF03oKQ&riu=http%3a%2f%2ftraveltalesfromindia.in%2fwp-content%2fuploads%2f2014%2f07%2fpipal-tree.jpg&ehk=pqSilYe5RsPmcWuV6hVwAqb6icYb7uOvLuJUQNjCeqQ%3d&risl=&pid=ImgRaw&r=0" alt="Tree Image">
+        </div>
+        <div class="slide">
+          <img src="https://th.bing.com/th/id/R.c0a74f403eb1403d7210d93b508e15d0?rik=D96LxrNqYqEI7A&riu=http%3a%2f%2fwww.instituteofayurveda.org%2fplants%2fimages%2fplants%2f00668%2fplant00668-00128.jpg&ehk=ULZkd89DXpgjgSTro4dZ691u79tC8ccbAQn9EZFAtO4%3d&risl=&pid=ImgRaw&r=0" alt="Flowers">
+        </div>
+        <div class="slide">
+          <img src="https://images.saymedia-content.com/.image/t_share/MTc2NDYzOTI2NjU2MTE2Njk4/banyan-trees.jpg" alt="Fruits">
+        </div>
+        <div class="slide">
+          <img src="https://i.ytimg.com/vi/McP1PSjuqqs/maxresdefault.jpg" alt="Leaves">
+        </div>
+      </div>
+
+      <!-- Manual navigation -->
+      <div class="navigation-manual">
+        <label for="radio1" class="manual-btn"></label>
+        <label for="radio2" class="manual-btn"></label>
+        <label for="radio3" class="manual-btn"></label>
+        <label for="radio4" class="manual-btn"></label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Info Section -->
+  <section class="mango-info" aria-labelledby="mango-info-title">
+    <h2 id="mango-info-title">About Pan Pimpli</h2>
+    <dl>
+      <dt>Scientific Name:</dt>
+      <dd><em>Hydnocarpus wightiana</em></dd>
+
+      <dt>Maximum Height:</dt>
+      <dd>Up to 15 meters (approximately 50 feet).</dd>
+
+      <dt>Maximum Age:</dt>
+      <dd>Can live up to 80-100 years under favorable conditions.</dd>
+
+      <dt>Native Region:</dt>
+      <dd>Native to the Western Ghats, Northeast India, and parts of Southeast Asia.</dd>
+    </dl>
+  </section>
+
+  <main>
+    <section>
+      <h2>Introduction / परिचय</h2>
+      <p>
+        Pan Pimpli, commonly found in India, is a medicinal tree known for its valuable seeds used traditionally in the treatment of skin diseases like leprosy. It grows mostly in the tropical forests of the Western Ghats and northeastern India. The tree is moderate in size and has been used in Ayurvedic medicine for centuries.
+      </p>
+      <hr>
+      <p>
+        पान पिंपळी ही भारतात आढळणारी एक औषधी वृक्ष आहे, ज्याचे बी लिपरी सारख्या त्वचेच्या रोगांवर उपचार करण्यासाठी वापरले जातात. ही झाडे मुख्यतः पश्चिम घाट आणि भारताच्या पूर्वोत्तर भागातील उष्णकटिबंधीय जंगलांमध्ये आढळतात. पान पिंपळीचे औषधी उपयोग आयुर्वेदात अनेक शतकांपासून चालू आहेत.
+      </p>
+    </section>
+
+    <section>
+      <h2>Botanical Characteristics / वनस्पतीशास्त्रीय वैशिष्ट्ये</h2>
+      <ul>
+        <li>Medium-sized evergreen tree.</li>
+        <li>Leaves are simple, alternate, and glossy.</li>
+        <li>Produces yellowish flowers with a strong fragrance.</li>
+        <li>Fruits are woody capsules containing many seeds.</li>
+        <li>Seeds are covered with an oily substance.</li>
+        <li>Bark is rough and dark brown.</li>
+        <li>Tree thrives in tropical moist forests.</li>
+        <li>Tolerates moderate shade and drought.</li>
+      </ul>
+      <hr>
+      <ul>
+        <li>मध्यम आकाराचा सदाहरित वृक्ष.</li>
+        <li>पाने साधी, वैकल्पिक आणि चमकदार.</li>
+        <li>फुलांचे रंग पिवळसर, सुगंधित.</li>
+        <li>फळे लाकडी, बिया भरलेली.</li>
+        <li>बिया तेलकट पदार्थाने झाकलेल्या.</li>
+        <li>खोड गडद तपकिरी आणि खडखडीत.</li>
+        <li>उष्णकटिबंधीय दमट जंगलांमध्ये वाढतो.</li>
+        <li>मध्यम सावली आणि कोरडवाहू परिस्थिती सहन करतो.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Growth and Lifespan / वाढ आणि आयुष्य</h2>
+      <ul>
+        <li>Slow to moderate growth rate.</li>
+        <li>Begins flowering after 5-7 years.</li>
+        <li>Fruits mature in about 8-10 months after flowering.</li>
+        <li>Lifespan extends to nearly a century.</li>
+        <li>Regenerates naturally in forest environments but requires protection from overharvesting.</li>
+      </ul>
+      <hr>
+      <ul>
+        <li>वाढ मंद ते मध्यम गतीने होते.</li>
+        <li>५-७ वर्षांनी फुले येतात.</li>
+        <li>फळे फुलांच्या नंतर ८-१० महिन्यांत तयार होतात.</li>
+        <li>आयुष्य सुमारे शतके असते.</li>
+        <li>नैसर्गिक पुनरुत्पत्ती होते, पण जास्त कापणीपासून संरक्षण आवश्यक.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Uses and Importance / उपयोग आणि महत्त्व</h2>
+      <ul>
+        <li>Seeds are used to extract chaulmoogra oil, an ancient treatment for leprosy and skin diseases.</li>
+        <li>Bark and leaves have medicinal properties in Ayurveda.</li>
+        <li>Oil has antibacterial and anti-inflammatory properties.</li>
+        <li>Wood is occasionally used for light construction or fuel.</li>
+        <li>Helps maintain forest biodiversity and ecosystem balance.</li>
+      </ul>
+      <hr>
+      <ul>
+        <li>बियांपासून तेल काढले जाते जे लिपरी आणि त्वचेच्या आजारांवर पारंपरिक उपचारांमध्ये वापरले जाते.</li>
+        <li>खोड आणि पाने आयुर्वेदात औषधी आहेत.</li>
+        <li>तेलात जीवाणू व प्रतिजैविक गुणधर्म असतात.</li>
+        <li>लाकूड हलक्या बांधकामासाठी किंवा इंधनासाठी वापरले जाते.</li>
+        <li>जंगलातील जैवविविधता आणि परिसंस्थेचा संतुलन राखण्यास मदत करते.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Photo Gallery / छायाचित्रे</h2>
+      <div class="gallery">
+        <img src="https://as2.ftcdn.net/v2/jpg/07/90/73/73/1000_F_790737386_WyFnLPGvLmb6sdhf3c3OOwOIrltf3l7a.jpg" alt="Tree Leaves" loading="lazy" />
+        <img src="https://media.istockphoto.com/id/980597018/photo/big-bodhi-tree-in-the-park-near-lake.jpg?s=612x612&w=0&k=20&c=X7RPytW8B91N6Nb5EcGSF1O-VGEnJKydH3ZDx3PDZYY=" alt="Tree Image" loading="lazy" />
+        <img src="https://media.istockphoto.com/id/2149765026/video/ficus-religiosa-sacred-fig-bodhi-tree-pimple-tree-peepul-tree-peepal-tree-pipala-tree.jpg?s=640x640&k=20&c=tUP2Qg44LtSk4Z9ilfwEyc8-qQnOAt0AX4wKwBX8wJk=" alt="Tree Video" loading="lazy" />
+        <img src="https://th.bing.com/th/id/R.f5d9944dedd230ac95dbab7ed3202b64?rik=JuVLgHoBxlv0bg&riu=http%3a%2f%2f4.bp.blogspot.com%2f_pNvB5Dz3Nd8%2fTPgRDNkdD6I%2fAAAAAAAACn4%2fTSl9ZawZQMI%2fs1600%2fDSC00635.JPG&ehk=dkpB3KmE4ne7LgltBwPpXp7uAMVVjrioJ%2fhflENPzZY%3d&risl=&pid=ImgRaw&r=0" alt="Tree Bark" loading="lazy" />
+        <img src="https://www.treesandshrubsonline.org/site/assets/files/15890/quercus-ilex-bicton-4.jpg" alt="Tree Wood" loading="lazy" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Animate sections on scroll
+    const sections = document.querySelectorAll('section');
+
+    function checkSlide() {
+      const triggerBottom = window.innerHeight * 0.85;
+
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) {
+          section.classList.add('slide-in-left');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', checkSlide);
+    window.addEventListener('load', checkSlide);
+  </script>
+</body>
+</html>
